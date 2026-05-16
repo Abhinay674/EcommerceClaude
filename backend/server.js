@@ -1,10 +1,14 @@
 require('dotenv').config();
+const dns = require('dns');
+dns.setServers(['8.8.8.8', '8.8.4.4']);
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
+const path = require('path');
 
 const productRoutes = require('./routes/products');
-const orderRoutes = require('./routes/orders');
+const orderRoutes   = require('./routes/orders');
+const adminRoutes   = require('./routes/admin');
 
 const app = express();
 
@@ -28,7 +32,11 @@ async function connectDB() {
 connectDB().catch(err => console.error('MongoDB error:', err));
 
 app.use('/api/products', productRoutes);
-app.use('/api/orders', orderRoutes);
+app.use('/api/orders',   orderRoutes);
+app.use('/api/admin',    adminRoutes);
+
+// Serve uploaded product images as static files
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 

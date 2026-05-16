@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ShoppingCart, Search, Menu, X, Zap } from 'lucide-react';
+import { ShoppingCart, Search, Menu, X, Zap, ShieldCheck } from 'lucide-react';
 import { useCartStore } from '../../store/cartStore';
 
 export default function Navbar() {
@@ -65,6 +65,13 @@ export default function Navbar() {
             </form>
 
             <Link
+              to="/admin"
+              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-700 text-gray-400 hover:text-white hover:border-gray-500 text-xs font-medium transition-colors"
+            >
+              <ShieldCheck size={14} /> Admin
+            </Link>
+
+            <Link
               to="/cart"
               className="relative p-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors"
             >
@@ -110,6 +117,13 @@ export default function Navbar() {
                 {l.label}
               </Link>
             ))}
+            <Link
+              to="/admin"
+              onClick={() => setMobileOpen(false)}
+              className="block py-2 px-3 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-colors text-sm"
+            >
+              🛡 Admin Upload
+            </Link>
           </div>
         )}
       </div>

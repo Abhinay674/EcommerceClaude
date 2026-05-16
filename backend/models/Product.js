@@ -30,6 +30,19 @@ const productSchema = new mongoose.Schema({
     accentColor: String,
     shape: String,
   },
+
+  // SEO fields — populated by seoAgent
+  seo: {
+    title: String,
+    metaDescription: String,
+    keywords: [String],
+  },
+
+  // Workflow metadata — tracks which orchestration job created this product
+  workflowMetadata: {
+    workflowId: String,
+    status: { type: String, enum: ['completed', 'partial'], default: 'completed' },
+  },
 }, { timestamps: true });
 
 module.exports = mongoose.model('Product', productSchema);
