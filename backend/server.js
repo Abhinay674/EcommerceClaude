@@ -14,9 +14,18 @@ app.use(cors({
 }));
 app.use(express.json());
 
-mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/ecommerce')
-  .then(() => console.log('MongoDB connected'))
-  .catch(err => console.error('MongoDB error:', err));
+// Cache connection across serverless invocations
+let isConnected = false;
+async function connectDB() {
+  if (isConnected) return;
+  await mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/ecommerce', {
+    serverSelectionTimeoutMS: 30000,
+    socketTimeoutMS: 45000,
+  });
+  isConnected = true;
+  console.log('MongoDB connected');
+}
+connectDB().catch(err => console.error('MongoDB error:', err));
 
 app.use('/api/products', productRoutes);
 app.use('/api/orders', orderRoutes);
@@ -29,6 +38,7 @@ app.post('/api/seed', async (req, res) => {
     return res.status(403).json({ error: 'Forbidden' });
   }
   try {
+    await connectDB();
     const seedProducts = require('./seed-data');
     const Product = require('./models/Product');
     await Product.deleteMany({});
