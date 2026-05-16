@@ -131,7 +131,7 @@ async function orchestrate(productData, files = [], imageUrls = []) {
     const [valSettled, imgSettled, seoSettled, aiSettled, tagSettled] =
       await Promise.allSettled([
         runAgent(validationAgent.run,    productData,            workflowId, 'validation'),
-        runAgent((f) => imageAgent.run(f, imageUrls), files,    workflowId, 'image'),
+        runAgent((f) => imageAgent.run(f, imageUrls, productData.category), files, workflowId, 'image'),
         runAgent(seoAgent.run,           productData,            workflowId, 'seo'),
         runAgent(aiDescriptionAgent.run, productData,            workflowId, 'aiDescription'),
         runAgent(tagGenerationAgent.run, productData,            workflowId, 'tagGeneration'),
