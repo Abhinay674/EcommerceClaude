@@ -23,5 +23,21 @@ app.use('/api/orders', orderRoutes);
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 
+// One-time seed endpoint — protected by secret key
+app.post('/api/seed', async (req, res) => {
+  if (req.headers['x-seed-key'] !== process.env.SEED_KEY) {
+    return res.status(403).json({ error: 'Forbidden' });
+  }
+  try {
+    const seedProducts = require('./seed-data');
+    const Product = require('./models/Product');
+    await Product.deleteMany({});
+    const inserted = await Product.insertMany(seedProducts);
+    res.json({ success: true, count: inserted.length });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
