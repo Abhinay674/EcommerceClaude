@@ -1,10 +1,11 @@
-import { useState, useEffect, Suspense } from 'react';
+import { useState, useEffect, Suspense, lazy } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ShoppingCart, Star, ArrowLeft, RotateCcw, Box, CheckCircle2, Minus, Plus } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { getProduct, addReview } from '../api/products';
 import { useCartStore } from '../store/cartStore';
-import ProductModel3D from '../components/3d/ProductModel3D';
+
+const ProductModel3D = lazy(() => import('../components/3d/ProductModel3D'));
 
 export default function ProductPage() {
   const { id } = useParams();
